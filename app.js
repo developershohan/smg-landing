@@ -141,7 +141,19 @@ const PRODUCT = {
      "That's what we're here for. Tell us about your kitchen and how you cook, and we'll help you decide whether this is the right oven — no pressure to buy."],
     ["What should I check before ordering?",
      "Three things: your cabinet cut-out size, that you have (or can arrange) a suitable hardwired electrical supply, and which finish suits your kitchen. We'll happily run through all three with you on the phone."]
-  ]
+  ],
+
+  // Testimonials carousel. SAMPLE content — replace with real, verified reviews.
+  testimonials: [
+    { name: "Hannah & Tom", role: "Kitchen renovation · Leeds", rating: 5,
+      quote: "The team checked our cabinet measurements over the phone before we ordered, so it dropped straight in. The Carbonio finish looks incredible against our oak units." },
+    { name: "Priya Sharma", role: "New-build owner · Manchester", rating: 5,
+      quote: "Genuinely the easiest appliance purchase we've made. Clear advice, no pushy sales, and the pyrolytic clean is as good as they said — I haven't scrubbed it once." },
+    { name: "David Okafor", role: "Home cook · Bristol", rating: 5,
+      quote: "Cooks evenly across both shelves, the door closes itself so quietly, and the display is dead simple. Worth the upgrade from our old basic oven." }
+  ],
+  // Premium appliance brands you supply (logo cloud — text placeholders).
+  brands: ["Bertazzoni", "Smeg", "Bosch", "Neff", "AEG"]
 };
 
 /* ============================================================= */
@@ -469,18 +481,20 @@ function initGlow() {
 /* ============================================================= */
 function initParallax() {
   if (reduceMotion) return;
-  const el = $("[data-parallax]");
-  if (!el) return;
+  const els = $$("[data-parallax]");
+  if (!els.length) return;
   let raf;
   const onScroll = () => {
     if (raf) return;
     raf = requestAnimationFrame(() => {
-      const r = el.parentElement.getBoundingClientRect();
       const vh = window.innerHeight;
-      if (r.bottom > 0 && r.top < vh) {
-        const prog = (r.top + r.height / 2 - vh / 2) / vh; // -~1..1
-        el.style.transform = `translateY(${(-prog * 40).toFixed(1)}px)`;
-      }
+      els.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh) {
+          const prog = (r.top + r.height / 2 - vh / 2) / vh; // -~1..1
+          el.style.transform = `translateY(${(-prog * 40).toFixed(1)}px)`;
+        }
+      });
       raf = null;
     });
   };
@@ -537,12 +551,107 @@ function init() {
 
   $$("[data-add-to-cart]").forEach(b => b.addEventListener("click", addToCart));
 
+  renderTestimonials();
   initReveal();
   initGlow();
   initParallax();
   initSticky();
   initMenu();
   initContactForm();
+  initCardFX();
+}
+
+/* ============================================================= */
+/* Cursor interactivity — card spotlight + image zoom-to-cursor  */
+/* ============================================================= */
+function initCardFX() {
+  if (reduceMotion || window.matchMedia("(pointer: coarse)").matches) return;
+
+  $$(".why__card, .minifeat, .dblock, .fcard").forEach(card => {
+    card.classList.add("has-fx");
+    let raf;
+    card.addEventListener("pointermove", e => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        raf = null;
+      });
+    });
+  });
+
+  $$(".feat__media, .why__lead-img, .gallery__stage, .fcard__img").forEach(box => {
+    const img = box.querySelector("img");
+    if (!img) return;
+    box.classList.add("zoom-fx");
+    let raf;
+    box.addEventListener("pointermove", e => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = box.getBoundingClientRect();
+        img.style.transformOrigin =
+          `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}% ${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`;
+        raf = null;
+      });
+    });
+    box.addEventListener("pointerleave", () => { img.style.transformOrigin = "center"; });
+  });
+}
+
+/* ============================================================= */
+/* Testimonials carousel                                         */
+/* ============================================================= */
+function renderTestimonials() {
+  const stage = $("[data-tst-stage]");
+  const dotsWrap = $("[data-tst-dots]");
+  const logosWrap = $("[data-tst-logos]");
+  if (!stage || !PRODUCT.testimonials?.length) return;
+
+  // logo cloud
+  if (logosWrap) logosWrap.innerHTML = (PRODUCT.brands || []).map(b => `<li>${b}</li>`).join("");
+
+  const star = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>';
+  const cards = PRODUCT.testimonials.map((t, i) => {
+    const initial = t.name.trim().charAt(0).toUpperCase();
+    const c = document.createElement("article");
+    c.className = "tcard" + (i === 0 ? " is-active" : "");
+    c.setAttribute("role", "tabpanel");
+    c.innerHTML = `
+      <div class="tcard__stars" aria-label="${t.rating} out of 5">${star.repeat(t.rating)}</div>
+      <blockquote class="tcard__quote"><span class="tcard__qmark" aria-hidden="true">&ldquo;</span>${t.quote}</blockquote>
+      <footer class="tcard__foot">
+        <span class="tcard__avatar" aria-hidden="true">${initial}</span>
+        <span><span class="tcard__name">${t.name}</span><span class="tcard__role">${t.role}</span></span>
+      </footer>`;
+    stage.appendChild(c);
+    return c;
+  });
+
+  const dots = PRODUCT.testimonials.map((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tst__dot";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.setAttribute("aria-label", `Testimonial ${i + 1}`);
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  let active = 0, timer;
+  const show = i => {
+    active = (i + cards.length) % cards.length;
+    cards.forEach((c, n) => c.classList.toggle("is-active", n === active));
+    dots.forEach((d, n) => d.setAttribute("aria-selected", n === active ? "true" : "false"));
+  };
+  const start = () => {
+    if (reduceMotion || cards.length <= 1) return;
+    clearInterval(timer);
+    timer = setInterval(() => show(active + 1), 6000);
+  };
+  dots.forEach((d, i) => d.addEventListener("click", () => { show(i); start(); }));
+  start();
 }
 
 /* ============================================================= */
