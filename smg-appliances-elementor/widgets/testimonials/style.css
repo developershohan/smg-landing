@@ -1,0 +1,200 @@
+/* =================================================================
+   Widget: SMG Testimonials
+   Ported from the original ".testimonials / .tst / .tcard" styles.
+   ================================================================= */
+
+.smg-tst {
+  overflow: hidden;
+}
+.smg-tst__grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(36px, 5vw, 88px);
+  align-items: center;
+}
+.smg-tst__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--smg-ff-head);
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--smg-ember-ink);
+  background: rgba(193, 105, 46, 0.1);
+  border: 1px solid rgba(193, 105, 46, 0.2);
+  padding: 0.4rem 0.85rem;
+  border-radius: 40px;
+  margin-bottom: 1.2rem;
+}
+.smg-tst__intro .smg-sec-title {
+  margin-bottom: 1rem;
+}
+.smg-tst__intro .smg-sec-intro {
+  margin: 0 0 2rem;
+}
+.smg-tst__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.smg-tst__dot {
+  height: 9px;
+  width: 9px;
+  padding: 0;
+  border-radius: 40px;
+  background: var(--smg-line-2);
+  transition:
+    width 0.4s var(--smg-ease),
+    background-color 0.4s var(--smg-ease);
+}
+.smg-tst__dot[aria-selected="true"] {
+  width: 38px;
+  background: var(--smg-ember-fill);
+}
+
+.smg-tst__stage {
+  position: relative;
+  min-height: 360px;
+}
+.smg-tcard {
+  position: absolute;
+  inset: 0;
+  background: var(--smg-porcelain-2);
+  border: 1px solid var(--smg-line);
+  border-radius: var(--smg-radius-lg);
+  box-shadow: 0 30px 60px -38px rgba(20, 16, 11, 0.45);
+  padding: clamp(26px, 3vw, 42px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateX(60px) scale(0.96);
+  transition:
+    opacity 0.55s var(--smg-ease),
+    transform 0.55s var(--smg-ease);
+  pointer-events: none;
+}
+.smg-tcard.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  position: relative;
+}
+.smg-tcard__stars {
+  display: flex;
+  gap: 0.3rem;
+  color: #e3a44b;
+  margin-bottom: 1.3rem;
+}
+.smg-tcard__quote {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  font-family: var(--smg-ff-head);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--smg-ink);
+}
+.smg-tcard__qmark {
+  display: block;
+  font-family: var(--smg-ff-display);
+  font-size: 3rem;
+  line-height: 0.6;
+  color: rgba(193, 105, 46, 0.25);
+  margin-bottom: 0.4rem;
+}
+.smg-tcard__foot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--smg-line);
+}
+.smg-tcard__avatar {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--smg-ff-head);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  background: linear-gradient(150deg, var(--smg-ember-fill), #6f3a14);
+}
+.smg-tcard__name {
+  display: block;
+  font-family: var(--smg-ff-head);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--smg-ink);
+}
+.smg-tcard__role {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--smg-ink-faint);
+  margin-top: 1px;
+}
+.smg-tst__deco {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--smg-radius-lg);
+  background: rgba(193, 105, 46, 0.06);
+  z-index: -1;
+}
+.smg-tst__deco--a {
+  bottom: -22px;
+  left: -22px;
+}
+.smg-tst__deco--b {
+  top: -22px;
+  right: -22px;
+}
+
+.smg-tst__logos {
+  margin-top: clamp(56px, 7vw, 96px);
+  text-align: center;
+}
+.smg-tst__logos h3 {
+  font-family: var(--smg-ff-mono);
+  font-weight: 400;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--smg-ink-faint);
+  margin-bottom: 2rem;
+}
+.smg-tst__logos ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1.6rem, 4vw, 3.5rem);
+}
+.smg-tst__logos li {
+  font-family: var(--smg-ff-display);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--smg-ink-faint);
+  opacity: 0.55;
+  transition:
+    opacity 0.3s var(--smg-ease),
+    color 0.3s var(--smg-ease);
+}
+.smg-tst__logos li:hover {
+  opacity: 1;
+  color: var(--smg-ink);
+}
+
+@media (max-width: 880px) {
+  .smg-tst__grid {
+    grid-template-columns: 1fr;
+  }
+  .smg-tst__stage {
+    min-height: 340px;
+  }
+}

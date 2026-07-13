@@ -1,0 +1,55 @@
+/* =================================================================
+   Widget: SMG Delivery & Support
+   Ported from the original ".delivery / .dblock" styles.
+   ================================================================= */
+
+.smg-delivery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--smg-line-dark);
+  border: 1px solid var(--smg-line-dark);
+  border-radius: var(--smg-radius-lg);
+  overflow: hidden;
+}
+.smg-dblock {
+  background: var(--smg-graphite-2);
+  padding: clamp(24px, 2.6vw, 34px);
+  transition: background-color 0.35s var(--smg-ease);
+}
+.smg-dblock:hover {
+  background: var(--smg-graphite-3);
+}
+.smg-dblock h3 {
+  font-size: 1.18rem;
+  margin-bottom: 0.6rem;
+  color: var(--smg-on-dark);
+}
+.smg-dblock p {
+  color: var(--smg-on-dark-soft);
+  font-size: 0.93rem;
+}
+.smg-delivery__cta {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-top: clamp(36px, 4vw, 56px);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .smg-delivery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .smg-delivery__grid {
+    grid-template-columns: 1fr;
+  }
+  .smg-delivery__cta {
+    flex-direction: column;
+  }
+  .smg-delivery__cta .smg-btn {
+    width: 100%;
+  }
+}

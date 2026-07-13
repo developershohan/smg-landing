@@ -1,0 +1,495 @@
+/* =================================================================
+   SMG Appliances — Base primitives shared by all widgets
+   Ported from the original stylesheet, namespaced with .smg- / --smg-.
+   Loaded whenever any SMG widget is on the page (dependency of every
+   widget's own style.css).
+   ================================================================= */
+
+/* ---------- Layout ---------- */
+.smg-wrap {
+  width: 100%;
+  max-width: var(--smg-maxw);
+  margin-inline: auto;
+  padding-inline: var(--smg-gutter);
+  box-sizing: border-box;
+}
+.smg-section {
+  padding-block: var(--smg-pad-y);
+  position: relative;
+}
+.smg-section--soft {
+  background: var(--smg-soft);
+}
+.smg-section--dark {
+  background: var(--smg-graphite);
+  color: var(--smg-on-dark);
+}
+.smg-section--dark h2,
+.smg-section--dark h3,
+.smg-section--dark h4 {
+  color: var(--smg-on-dark);
+}
+.smg-muted {
+  color: var(--smg-on-dark-soft);
+}
+
+/* ---------- Shared type ---------- */
+.smg-eyebrow {
+  font-family: var(--smg-ff-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--smg-ember);
+  font-weight: 500;
+  margin-bottom: 1.1rem;
+}
+.smg-eyebrow--ink {
+  color: var(--smg-ember-ink);
+}
+.smg-sec-head {
+  max-width: none;
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.smg-sec-head--left {
+  text-align: left;
+}
+.smg-sec-title {
+  font-family: var(--smg-ff-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4.4vw, 3.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  color: var(--smg-ink);
+}
+.smg-sec-title--light {
+  color: var(--smg-on-dark);
+}
+.smg-sec-intro {
+  max-width: 62ch;
+  margin: 1.2rem auto 0;
+  color: var(--smg-ink-soft);
+  font-size: 1.05rem;
+}
+.smg-sec-head--left .smg-sec-intro {
+  margin-inline: 0;
+}
+.smg-sec-intro--light {
+  color: var(--smg-on-dark-soft);
+}
+
+/* ---------- Links ---------- */
+.smg-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--smg-ff-head);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--smg-ember-ink);
+  padding-bottom: 2px;
+  position: relative;
+  width: fit-content;
+}
+.smg-section--dark .smg-link-arrow {
+  color: var(--smg-ember);
+}
+.smg-link-arrow span {
+  transition: transform 0.3s var(--smg-ease);
+}
+.smg-link-arrow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--smg-ease-out);
+}
+.smg-link-arrow:hover::after {
+  transform: scaleX(1);
+}
+.smg-link-arrow:hover span {
+  transform: translateX(4px);
+}
+
+/* ---------- Buttons ---------- */
+.smg-btn {
+  --bh: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  height: var(--bh);
+  padding-inline: 1.5em;
+  font-family: var(--smg-ff-head);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  border-radius: var(--smg-radius);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition:
+    transform 0.35s var(--smg-ease),
+    background-color 0.3s var(--smg-ease),
+    color 0.3s var(--smg-ease),
+    border-color 0.3s var(--smg-ease);
+  min-height: 44px;
+  white-space: nowrap;
+}
+.smg-btn--sm {
+  --bh: 42px;
+  font-size: 0.9rem;
+  padding-inline: 1.15em;
+}
+.smg-btn--lg {
+  --bh: 58px;
+  padding-inline: 2em;
+  font-size: 1.02rem;
+}
+
+/* Primary — burnt copper, sheen sweep on hover */
+.smg-btn--primary {
+  background: var(--smg-ember-fill);
+  color: #fff;
+}
+.smg-btn--primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--smg-ease-out);
+}
+.smg-btn--primary:hover {
+  background: var(--smg-ember-fill-h);
+  transform: translateY(-2px);
+}
+.smg-btn--primary:hover::before {
+  transform: translateX(120%);
+}
+.smg-btn--primary:active {
+  transform: translateY(0);
+}
+
+/* Ghost — outline on light, fills with ink */
+.smg-btn--ghost {
+  background: transparent;
+  color: var(--smg-ink);
+  border: 1.5px solid var(--smg-line-2);
+}
+.smg-btn--ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--smg-ink);
+  transform: translateY(101%);
+  transition: transform 0.4s var(--smg-ease-out);
+}
+.smg-btn--ghost:hover {
+  color: var(--smg-porcelain-2);
+  border-color: var(--smg-ink);
+}
+.smg-btn--ghost:hover::before {
+  transform: translateY(0);
+}
+
+/* Line — outline on dark backgrounds */
+.smg-btn--line {
+  background: transparent;
+  color: var(--smg-on-dark);
+  border: 1.5px solid var(--smg-line-dark-2);
+}
+.smg-btn--line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--smg-on-dark);
+  transform: translateY(101%);
+  transition: transform 0.4s var(--smg-ease-out);
+}
+.smg-btn--line:hover {
+  color: var(--smg-graphite);
+  border-color: var(--smg-on-dark);
+}
+.smg-btn--line:hover::before {
+  transform: translateY(0);
+}
+
+.smg-btn.is-added {
+  background: #2f7d4f;
+}
+.smg-btn.is-added::before {
+  display: none;
+}
+.smg-btn[disabled],
+.smg-btn.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+/* =================================================================
+   Scroll reveal + stagger (driven by engine.js; attribute-based)
+   ================================================================= */
+[data-smg-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(8px);
+  transition:
+    opacity 0.9s var(--smg-ease-out),
+    transform 0.9s var(--smg-ease-out),
+    filter 0.9s var(--smg-ease-out);
+  will-change: opacity, transform, filter;
+}
+[data-smg-reveal="left"] {
+  transform: translateX(-44px);
+}
+[data-smg-reveal="right"] {
+  transform: translateX(44px);
+}
+[data-smg-reveal="mask"] {
+  transform: none;
+  filter: none;
+  clip-path: inset(0 0 100% 0);
+  opacity: 1;
+  transition: clip-path 1s var(--smg-ease-out);
+}
+[data-smg-reveal].smg-in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  clip-path: inset(0 0 0 0);
+}
+[data-smg-stagger] > * {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(6px);
+  transition:
+    opacity 0.7s var(--smg-ease-out),
+    transform 0.7s var(--smg-ease-out),
+    filter 0.7s var(--smg-ease-out);
+}
+[data-smg-stagger].smg-in > * {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* =================================================================
+   Mouse-follow glow (dark sections) — engine.js sets --smg-mx/--smg-my
+   ================================================================= */
+[data-smg-glow] {
+  position: relative;
+}
+.smg-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--smg-ease);
+  background: radial-gradient(560px circle at var(--smg-mx, 60%) var(--smg-my, 42%), rgba(216, 132, 66, 0.2), transparent 62%);
+}
+.smg-glow--soft {
+  background: radial-gradient(620px circle at var(--smg-mx, 55%) var(--smg-my, 45%), rgba(216, 132, 66, 0.12), transparent 64%);
+}
+[data-smg-glow]:hover .smg-glow,
+[data-smg-glow].smg-glow-on .smg-glow {
+  opacity: 1;
+}
+
+/* =================================================================
+   Cursor interactivity — card spotlight + image zoom-to-cursor
+   (engine.js drives these via data-smg-fx; it sets --smg-mx/--smg-my)
+   ================================================================= */
+[data-smg-fx="card"] {
+  position: relative;
+}
+[data-smg-fx="card"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--smg-mx, 50%) var(--smg-my, 50%), rgba(193, 105, 46, 0.13), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s var(--smg-ease);
+  pointer-events: none;
+  z-index: 1;
+}
+[data-smg-fx="card"]:hover::after {
+  opacity: 1;
+}
+.smg-section--dark [data-smg-fx="card"]::after {
+  background: radial-gradient(280px circle at var(--smg-mx, 50%) var(--smg-my, 50%), rgba(216, 132, 66, 0.2), transparent 60%);
+}
+[data-smg-fx="zoom"] {
+  overflow: hidden;
+}
+[data-smg-fx="zoom"] img {
+  transition: transform 0.5s var(--smg-ease);
+}
+[data-smg-fx="zoom"]:hover img {
+  transform: scale(1.06);
+}
+@media (hover: none) {
+  [data-smg-fx="card"]::after {
+    display: none;
+  }
+}
+
+/* =================================================================
+   Accordion (shared by Specs + FAQ widgets; toggled by engine.js)
+   ================================================================= */
+.smg-accordion {
+  border-top: 1px solid var(--smg-line-2);
+}
+.smg-acc {
+  border-bottom: 1px solid var(--smg-line-2);
+}
+.smg-acc__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  text-align: left;
+  font-family: var(--smg-ff-head);
+  font-weight: 600;
+  font-size: 1.06rem;
+  color: var(--smg-ink);
+  transition: color 0.25s var(--smg-ease);
+}
+.smg-acc__btn:hover {
+  color: var(--smg-ember-ink);
+}
+.smg-acc__sign {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.smg-acc__sign::before,
+.smg-acc__sign::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+}
+.smg-acc__sign::before {
+  top: 7px;
+  left: 0;
+  width: 16px;
+  height: 2px;
+}
+.smg-acc__sign::after {
+  top: 0;
+  left: 7px;
+  width: 2px;
+  height: 16px;
+  transition: transform 0.35s var(--smg-ease);
+}
+.smg-acc.open .smg-acc__sign::after {
+  transform: scaleY(0);
+}
+.smg-acc.open .smg-acc__btn {
+  color: var(--smg-ember-ink);
+}
+.smg-acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--smg-ease);
+}
+.smg-acc__panel > div {
+  overflow: hidden;
+}
+.smg-acc.open .smg-acc__panel {
+  grid-template-rows: 1fr;
+}
+.smg-acc__inner {
+  padding: 0 0 1.4rem;
+  color: var(--smg-ink-soft);
+}
+.smg-acc__inner p {
+  font-size: 0.96rem;
+  margin: 0;
+}
+
+/* =================================================================
+   Image placeholder — swapped in by JS when a product image 404s
+   ================================================================= */
+.smg-img-ph {
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(135deg, #26221a, #26221a 12px, #211d15 12px, #211d15 24px);
+  color: #b7b0a2;
+  font-family: var(--smg-ff-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* =================================================================
+   Toast (global; shown via SMGEngine.toast)
+   ================================================================= */
+.smg-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  z-index: 80;
+  background: var(--smg-ink);
+  color: var(--smg-porcelain);
+  font-family: var(--smg-ff-head);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--smg-radius);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--smg-ease),
+    transform 0.3s var(--smg-ease);
+}
+.smg-toast.smg-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =================================================================
+   Reduced motion
+   ================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  [data-smg-reveal],
+  [data-smg-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .smg-glow {
+    display: none !important; /* wins over the per-widget glow Show control */
+  }
+  [data-smg-fx="card"]::after {
+    display: none;
+  }
+  [data-smg-fx="zoom"] img {
+    transition: none;
+  }
+}

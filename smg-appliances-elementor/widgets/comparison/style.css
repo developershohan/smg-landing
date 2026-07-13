@@ -1,0 +1,82 @@
+/* =================================================================
+   Widget: SMG Comparison Table
+   Ported from the original ".ctable" styles.
+   ================================================================= */
+
+.smg-ctable {
+  border: 1px solid var(--smg-line-2);
+  border-radius: var(--smg-radius-lg);
+  overflow: hidden;
+  background: var(--smg-porcelain-2);
+}
+.smg-ctable__head,
+.smg-ctable__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+}
+.smg-ctable__head {
+  background: var(--smg-ink);
+  color: var(--smg-porcelain);
+}
+.smg-ctable__head span {
+  padding: 1rem clamp(14px, 2vw, 26px);
+  font-family: var(--smg-ff-head);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.smg-ctable__head .smg-ctable__pro {
+  background: var(--smg-ember-fill);
+  color: #fff;
+}
+.smg-ctable__row {
+  border-top: 1px solid var(--smg-line);
+}
+.smg-ctable__row > span {
+  padding: 1rem clamp(14px, 2vw, 26px);
+  font-size: 0.94rem;
+  color: var(--smg-ink-soft);
+  display: flex;
+  align-items: center;
+}
+.smg-ctable__row [role="rowheader"] {
+  font-family: var(--smg-ff-head);
+  font-weight: 600;
+  color: var(--smg-ink);
+}
+.smg-ctable__row .smg-ctable__pro {
+  background: color-mix(in srgb, var(--smg-ember-fill) 9%, var(--smg-porcelain-2));
+  color: var(--smg-ink);
+  font-weight: 500;
+}
+.smg-compare__foot {
+  margin-top: 1.2rem;
+  font-family: var(--smg-ff-mono);
+  font-size: 0.82rem;
+  color: var(--smg-ink-faint);
+  text-align: center;
+}
+
+@media (max-width: 880px) {
+  .smg-ctable__head span,
+  .smg-ctable__row > span {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 560px) {
+  .smg-ctable__head,
+  .smg-ctable__row {
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .smg-ctable__head span:first-child {
+    display: none;
+  }
+  .smg-ctable__row [role="rowheader"] {
+    grid-column: 1/-1;
+    border-bottom: 1px solid var(--smg-line);
+    padding-bottom: 0.4rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--smg-ink-faint);
+  }
+}

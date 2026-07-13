@@ -1,0 +1,248 @@
+/* =================================================================
+   Widget: SMG Hero Buy Panel
+   Ported from the original hero/gallery/buy-panel styles. Token-driven
+   defaults; Elementor controls override per instance.
+   ================================================================= */
+
+.smg-hero {
+  position: relative;
+  overflow: hidden;
+}
+.smg-hero__grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: clamp(28px, 3.5vw, 72px);
+  align-items: start;
+  padding-block: clamp(28px, 4vw, 52px);
+  position: relative;
+  z-index: 1;
+}
+
+/* keep the gallery visually anchored to the headline block */
+.smg-gallery {
+  position: sticky;
+  top: 96px;
+}
+
+/* Gallery */
+.smg-gallery__stage {
+  position: relative;
+  background: linear-gradient(160deg, #26221a, #15120d);
+  border: 1px solid var(--smg-line-dark);
+  border-radius: var(--smg-radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.smg-gallery__main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--smg-ease);
+}
+.smg-gallery__stage:hover .smg-gallery__main {
+  transform: scale(1.04);
+}
+.smg-gallery__thumbs {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+.smg-gallery__thumb {
+  flex: 0 0 clamp(58px, 7vw, 84px);
+  width: clamp(58px, 7vw, 84px);
+  aspect-ratio: 1;
+  border: 1px solid var(--smg-line-dark);
+  border-radius: var(--smg-radius);
+  overflow: hidden;
+  background: #211d15;
+  opacity: 0.62;
+  padding: 0;
+  transition:
+    opacity 0.3s var(--smg-ease),
+    border-color 0.3s var(--smg-ease),
+    transform 0.3s var(--smg-ease);
+}
+.smg-gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.smg-gallery__thumb:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
+.smg-gallery__thumb[aria-selected="true"] {
+  opacity: 1;
+  border-color: var(--smg-ember);
+}
+
+/* Buy panel */
+.smg-buy {
+  position: relative;
+  z-index: 2;
+}
+.smg-hero .smg-eyebrow {
+  color: var(--smg-ember);
+}
+.smg-hero__title {
+  font-family: var(--smg-ff-display);
+  font-weight: 800;
+  font-size: clamp(2.3rem, 5.4vw, 3.8rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--smg-on-dark);
+}
+.smg-hero__lede {
+  margin-top: 1.1rem;
+  max-width: 46ch;
+  color: var(--smg-on-dark-soft);
+  font-size: 1.06rem;
+}
+
+.smg-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 1.3rem 0 0.2rem;
+}
+.smg-price__label {
+  font-family: var(--smg-ff-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--smg-on-dark-soft);
+}
+.smg-price__lcd {
+  font-family: var(--smg-ff-mono);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  color: #f9e0c2;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 18px var(--smg-ember-glow);
+}
+.smg-price__cur {
+  font-size: 0.66em;
+  margin-right: 1px;
+}
+.smg-price__vat {
+  font-family: var(--smg-ff-mono);
+  font-size: 0.82rem;
+  color: var(--smg-on-dark-soft);
+  letter-spacing: 0.04em;
+}
+
+.smg-finish {
+  margin-top: 1.2rem;
+}
+.smg-finish__label {
+  font-size: 0.9rem;
+  color: var(--smg-on-dark-soft);
+}
+.smg-finish__label strong {
+  color: var(--smg-on-dark);
+  font-weight: 600;
+}
+.smg-finish__swatches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+.smg-swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+  border: 1.5px solid var(--smg-line-dark-2);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  transition:
+    border-color 0.3s var(--smg-ease),
+    background-color 0.3s var(--smg-ease);
+}
+.smg-swatch:hover {
+  border-color: var(--smg-on-dark-soft);
+}
+.smg-swatch[aria-checked="true"] {
+  border-color: var(--smg-ember);
+  background: rgba(193, 105, 46, 0.1);
+}
+.smg-swatch__dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+.smg-swatch__name {
+  font-family: var(--smg-ff-head);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--smg-on-dark);
+}
+
+.smg-buy__cta {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.smg-buy__cta .smg-btn {
+  flex: 1;
+  min-width: 160px;
+}
+/* Woo core / themes may inject a "View basket" link after add-to-cart;
+   it doesn't belong in this design and breaks the flex row. */
+.smg-buy__cta .added_to_cart {
+  display: none;
+}
+.smg-buy__reassure {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: var(--smg-on-dark-soft);
+  line-height: 1.55;
+}
+.smg-buy__reassure a {
+  color: var(--smg-ember);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .smg-gallery {
+    position: static;
+    top: auto;
+  }
+  .smg-hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .smg-gallery {
+    order: 1;
+  }
+  .smg-buy {
+    order: 2;
+  }
+}
+@media (max-width: 560px) {
+  .smg-hero__grid {
+    padding-block: 32px 8px;
+  }
+  .smg-buy__cta {
+    flex-direction: column;
+  }
+  .smg-buy__cta .smg-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smg-gallery__main {
+    transition: none;
+  }
+}

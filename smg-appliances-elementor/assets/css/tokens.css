@@ -1,0 +1,57 @@
+/* =================================================================
+   SMG Appliances — Design tokens (the single source of truth)
+   Ported verbatim from the original landing page :root, namespaced
+   with the --smg- prefix to avoid clashing with the active theme.
+
+   Palette: warm graphite showroom <-> porcelain editorial,
+   burnt-copper "ember" accent (oven heat / LCD), cool steel.
+   Type:    Archivo Expanded (display) · Inter (body) · DM Mono (readout)
+
+   Re-skin the whole plugin from here. Per-widget Elementor Style
+   controls override on top of these.
+   ================================================================= */
+
+:root {
+  /* Surfaces */
+  --smg-graphite: #18150f;
+  --smg-graphite-2: #211d15;
+  --smg-graphite-3: #2b261c;
+  --smg-porcelain: #f3efe7;
+  --smg-porcelain-2: #fbf9f4;
+  --smg-soft: #ece7dc;
+
+  /* Ink */
+  --smg-ink: #1d1a14;
+  --smg-ink-soft: #585247;
+  --smg-ink-faint: #8c867a;
+  --smg-on-dark: #f3efe7;
+  --smg-on-dark-soft: #b7b0a2;
+
+  /* Lines */
+  --smg-line: #e0dacd;
+  --smg-line-2: #d3ccbc;
+  --smg-line-dark: rgba(243, 239, 231, 0.12);
+  --smg-line-dark-2: rgba(243, 239, 231, 0.2);
+
+  /* Accent (ember / copper) */
+  --smg-ember: #c1692e;        /* accent text/lines on dark */
+  --smg-ember-ink: #8a481b;    /* small accent text on light (AA) */
+  --smg-ember-fill: #a4561f;   /* button fill, white text */
+  --smg-ember-fill-h: #8e4818;
+  --smg-ember-glow: rgba(214, 128, 62, 0.55);
+
+  /* System */
+  --smg-maxw: 1400px;
+  --smg-gutter: clamp(20px, 5vw, 64px);
+  --smg-radius: 4px;
+  --smg-radius-lg: 8px;
+  --smg-pad-y: clamp(64px, 9vw, 132px);
+  --smg-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --smg-ease-out: cubic-bezier(0.16, 0.84, 0.32, 1);
+
+  /* Type families */
+  --smg-ff-display: "Archivo Expanded", "Archivo", system-ui, sans-serif;
+  --smg-ff-head: "Archivo", system-ui, sans-serif;
+  --smg-ff-body: "Inter", system-ui, -apple-system, sans-serif;
+  --smg-ff-mono: "DM Mono", ui-monospace, "Cascadia Mono", monospace;
+}

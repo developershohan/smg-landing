@@ -1,0 +1,112 @@
+/* =================================================================
+   Widget: SMG Finish Cards
+   Ported from the original ".finishcards / .fcard" styles.
+   ================================================================= */
+
+.smg-finishcards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(20px, 2.5vw, 32px);
+}
+.smg-fcard {
+  position: relative;
+  border: 1.5px solid var(--smg-line);
+  border-radius: var(--smg-radius-lg);
+  overflow: hidden;
+  background: var(--smg-porcelain-2);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    border-color 0.35s var(--smg-ease),
+    transform 0.35s var(--smg-ease);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+.smg-fcard:hover {
+  transform: translateY(-4px);
+}
+.smg-fcard[aria-pressed="true"] {
+  border-color: var(--smg-ember);
+}
+.smg-fcard__img {
+  aspect-ratio: 16/10;
+  background: linear-gradient(160deg, #26221a, #15120d);
+  overflow: hidden;
+  display: block;
+}
+.smg-fcard__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--smg-ease);
+}
+.smg-fcard:hover .smg-fcard__img img {
+  transform: scale(1.04);
+}
+.smg-fcard__body {
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.smg-fcard__dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--smg-line-2);
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.4);
+}
+.smg-fcard__meta {
+  flex: 1;
+}
+.smg-fcard__name {
+  font-family: var(--smg-ff-head);
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: block;
+}
+.smg-fcard__model {
+  font-family: var(--smg-ff-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  color: var(--smg-ink-faint);
+  margin-top: 3px;
+  display: block;
+}
+.smg-fcard__price {
+  font-family: var(--smg-ff-mono);
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--smg-ink);
+}
+.smg-fcard__check {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--smg-ember-fill);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.6);
+  z-index: 1;
+  transition:
+    opacity 0.3s var(--smg-ease),
+    transform 0.3s var(--smg-ease);
+}
+.smg-fcard[aria-pressed="true"] .smg-fcard__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 880px) {
+  .smg-finishcards {
+    grid-template-columns: 1fr;
+  }
+}
